@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bt1ns0v5bb4it"
+path="res://.godot/imported/block-grass-low-hexagon.obj-328555b5ba659f8c773524dc0da0f174.mesh"
+
+[deps]
+
+files=["res://.godot/imported/block-grass-low-hexagon.obj-328555b5ba659f8c773524dc0da0f174.mesh"]
+
+source_file="res://Models/kenney assets/OBJ format/block-grass-low-hexagon.obj"
+dest_files=["res://.godot/imported/block-grass-low-hexagon.obj-328555b5ba659f8c773524dc0da0f174.mesh", "res://.godot/imported/block-grass-low-hexagon.obj-328555b5ba659f8c773524dc0da0f174.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

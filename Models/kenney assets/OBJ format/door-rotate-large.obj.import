@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dfp8sqih3wyqt"
+path="res://.godot/imported/door-rotate-large.obj-8344add60fcaf7ed7945c1826c461426.mesh"
+
+[deps]
+
+files=["res://.godot/imported/door-rotate-large.obj-8344add60fcaf7ed7945c1826c461426.mesh"]
+
+source_file="res://Models/kenney assets/OBJ format/door-rotate-large.obj"
+dest_files=["res://.godot/imported/door-rotate-large.obj-8344add60fcaf7ed7945c1826c461426.mesh", "res://.godot/imported/door-rotate-large.obj-8344add60fcaf7ed7945c1826c461426.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://nlajw45a7680"
+path="res://.godot/imported/ladder-long.obj-127b7bbb1819aae5bfd824c8248d31cb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ladder-long.obj-127b7bbb1819aae5bfd824c8248d31cb.mesh"]
+
+source_file="res://Models/kenney assets/OBJ format/ladder-long.obj"
+dest_files=["res://.godot/imported/ladder-long.obj-127b7bbb1819aae5bfd824c8248d31cb.mesh", "res://.godot/imported/ladder-long.obj-127b7bbb1819aae5bfd824c8248d31cb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

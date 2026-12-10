@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b4ahvlbs4f1y5"]
+
+[ext_resource type="Script" uid="uid://pu4hex7v2r7m" path="res://player.gd" id="1_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://mpkcjerujqsv" path="res://map/map(kprzl on sketchfab).glb" id="1_r3fl7"]
+[ext_resource type="Script" uid="uid://du1lbccaccgnt" path="res://collision_shape_3d.gd" id="2_jka67"]
+[ext_resource type="PackedScene" uid="uid://big2i2u2vw4lp" path="res://tabsdood.glb" id="2_r3fl7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cekun"]
+
+[node name="Node3D" type="Node3D" unique_id=2134928841]
+
+[node name="map" parent="." unique_id=1140222867 instance=ExtResource("1_r3fl7")]
+
+[node name="CollisionShape3D" parent="map/Sketchfab_model/2052edc9-0e4e-45c8-afaf-915e9e412804_fbx/RootNode/Model/PARKOUR1/Mesh1/Mesh1_Concrete_Form_4x8_0/StaticBody3D" parent_id_path=PackedInt32Array(1140222867, 109381354) index="0" unique_id=352746345]
+script = ExtResource("2_jka67")
+
+[node name="CollisionShape3D" parent="map/Sketchfab_model/2052edc9-0e4e-45c8-afaf-915e9e412804_fbx/RootNode/Model/Mesh2/Mesh2_Concrete_Form_4x8_0/StaticBody3D" parent_id_path=PackedInt32Array(1140222867, 608304337) index="0" unique_id=1861419595]
+script = ExtResource("2_jka67")
+
+[node name="CollisionShape3D" parent="map/Sketchfab_model/2052edc9-0e4e-45c8-afaf-915e9e412804_fbx/RootNode/Model/Mesh2/Mesh2_FrontColor_0/StaticBody3D" parent_id_path=PackedInt32Array(1140222867, 23700890) index="0" unique_id=439953733]
+script = ExtResource("2_jka67")
+
+[node name="CollisionShape3D" parent="map/Sketchfab_model/2052edc9-0e4e-45c8-afaf-915e9e412804_fbx/RootNode/Model/Mesh2/Mesh2_Water_Dark_Blue_0/StaticBody3D" parent_id_path=PackedInt32Array(1140222867, 1856025552) index="0" unique_id=907245460]
+script = ExtResource("2_jka67")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=641623684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("1_a0tk4")
+
+[node name="char" parent="CharacterBody3D" unique_id=1101087509 instance=ExtResource("2_r3fl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.562632, -3.377952, -1.8839946)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1512081213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=148506544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CapsuleShape3D_cekun")
+
+[editable path="map"]
