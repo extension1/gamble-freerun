@@ -9,8 +9,12 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	var dir = -global_transform.basis.z
-	velocity.x = dir.x * SPEED
-	velocity.z = dir.z * SPEED
+	if Input.is_action_pressed("movement"):
+		velocity.x = dir.x * SPEED
+		velocity.z = dir.z * SPEED
+	else:
+		velocity.x = 0.0
+		velocity.z = 0.0
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if Input.is_action_just_pressed("esc"):
