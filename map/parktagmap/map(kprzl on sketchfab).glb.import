@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mpkcjerujqsv"
-path="res://.godot/imported/map(kprzl on sketchfab).glb-eb611ccbab52991f911a7cb020d56659.scn"
+path="res://.godot/imported/map(kprzl on sketchfab).glb-2bbe1560a1accfdacc1d4b7bd93ed554.scn"
 
 [deps]
 
-source_file="res://map/map(kprzl on sketchfab).glb"
-dest_files=["res://.godot/imported/map(kprzl on sketchfab).glb-eb611ccbab52991f911a7cb020d56659.scn"]
+source_file="res://map/parktagmap/map(kprzl on sketchfab).glb"
+dest_files=["res://.godot/imported/map(kprzl on sketchfab).glb-2bbe1560a1accfdacc1d4b7bd93ed554.scn"]
 
 [params]
 

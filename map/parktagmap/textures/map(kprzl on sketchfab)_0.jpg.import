@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfnjt7npk4qci"
-path.s3tc="res://.godot/imported/map(kprzl on sketchfab)_1.jpg-abf9e2995d47faeee3effb533808649e.s3tc.ctex"
+uid="uid://cd6gyt88gvbvl"
+path.s3tc="res://.godot/imported/map(kprzl on sketchfab)_0.jpg-3c092faa6276bc8eeb3ec1c1e9927776.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "95ee2c559d15e99d8e2bbbcf2d3ab4f4"
+"md5": "15be629677ea661f1394bbe73a77f4e3"
 }
 
 [deps]
 
-source_file="res://map/map(kprzl on sketchfab)_1.jpg"
-dest_files=["res://.godot/imported/map(kprzl on sketchfab)_1.jpg-abf9e2995d47faeee3effb533808649e.s3tc.ctex"]
+source_file="res://map/parktagmap/textures/map(kprzl on sketchfab)_0.jpg"
+dest_files=["res://.godot/imported/map(kprzl on sketchfab)_0.jpg-3c092faa6276bc8eeb3ec1c1e9927776.s3tc.ctex"]
 
 [params]
 
