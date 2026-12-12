@@ -26,7 +26,7 @@ const FOV_KICK = 12.0
 const FOV_RATE = 40.0
 const sens = 0.003
 
-var look_mode = Input.MOUSE_MODE_VISIBLE
+var look_mode = Input.MOUSE_MODE_CAPTURED
 var speed = SPEED
 var push = Vector3.ZERO
 var sliding = false
