@@ -1,31 +1,32 @@
 [gd_scene format=3 uid="uid://b4ahvlbs4f1y5"]
 
-[ext_resource type="Script" uid="uid://pu4hex7v2r7m" path="res://Code/player.gd" id="1_6a4xx"]
 [ext_resource type="PackedScene" uid="uid://mpkcjerujqsv" path="res://map/parktagmap/map(kprzl on sketchfab).glb" id="1_skldt"]
-[ext_resource type="PackedScene" uid="uid://dvcyqo50blm6p" path="res://nocopyrightinfringementtm.glb" id="3_skldt"]
+[ext_resource type="PackedScene" uid="uid://cvfvmg0xt3m6g" path="res://Code/player.tscn" id="2_qyg6y"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pa3pj"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_skldt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ykli6"]
+sky_material = SubResource("ProceduralSkyMaterial_skldt")
+
+[sub_resource type="Environment" id="Environment_t6wg0"]
+background_mode = 2
+sky = SubResource("Sky_ykli6")
 
 [node name="Node3D" type="Node3D" unique_id=2134928841]
 
-[node name="map" parent="." unique_id=317919771 instance=ExtResource("1_skldt")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=165053917]
+environment = SubResource("Environment_t6wg0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1496565033]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="tagmapscene" parent="." unique_id=317919771 instance=ExtResource("1_skldt")]
 transform = Transform3D(1.83, 0, 0, 0, 1.83, 0, 0, 0, 1.83, 2.6849823, 0, -1.1536818)
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=641623684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-collision_layer = 2
-script = ExtResource("1_6a4xx")
+[node name="CharacterBody3D" parent="." unique_id=1534829825 instance=ExtResource("2_qyg6y")]
+transform = Transform3D(0.99999034, 0, -0.0043973145, 0, 1, 0, 0.0043973145, 0, 0.99999034, 0, 5, 0)
 
-[node name="pivot" type="Node3D" parent="CharacterBody3D" unique_id=1958064843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/pivot" unique_id=1636331220]
-spring_length = 4.0
-
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/pivot/SpringArm3D" unique_id=1161201560]
-
-[node name="shade" parent="CharacterBody3D" unique_id=1957402685 instance=ExtResource("3_skldt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1909769639]
-shape = SubResource("CapsuleShape3D_pa3pj")
+[editable path="tagmapscene"]
