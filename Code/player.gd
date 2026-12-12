@@ -20,6 +20,8 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	var dir = -global_transform.basis.z
+	var target = SPRINT_SPEED if Input.is_action_pressed("sprint") else SPEED
+	print(speed, "  ", target) ##debugggg
 
 	if Input.is_action_just_pressed("slide") and is_on_floor() and not sliding and Input.is_action_pressed("movement") and Input.is_action_pressed("sprint"):
 		sliding = true
@@ -30,7 +32,8 @@ func _physics_process(delta: float) -> void:
 		if speed <= MIN_SLIDE or not is_on_floor():
 			sliding = false
 	else:
-		speed = move_toward(speed, SPEED, AXLR * delta)
+		speed = move_toward(speed, target, AXLR * delta)
+		
 
 	if Input.is_action_pressed("movement") or sliding:
 		velocity.x = dir.x * speed
@@ -46,10 +49,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		sliding = false
-	
-	if Input.is_action_pressed("sprint"):
-		speed = move_toward(speed, SPRINT_SPEED, AXLR * delta)
-		
+
 	move_and_slide()
 
 
@@ -58,3 +58,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotation.y -= event.relative.x * sens
 		pivot.rotation.x -= event.relative.y * sens
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-80), deg_to_rad(60))
+		# print(rotation.y) ##debug
