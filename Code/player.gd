@@ -59,6 +59,7 @@ func _ready():
 	cam_low = cam_stand - (stand_height - slide_height)
 	base_fov = cam.fov
 
+# putting all this shi under just one func was UNHOLY-ly unreadable so yeah 
 func _physics_process(delta: float) -> void:
 	update_speed(delta)
 	update_wallrun(delta)
