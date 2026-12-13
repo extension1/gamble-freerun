@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+# i'm not ironman but hey a HUD always kool
+
 var info: Label
 var shout: Label
 var board: Label

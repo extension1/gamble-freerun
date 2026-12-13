@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+# why do i need so many constants godfreakindamnit
 const SPEED = 7.0
 const SPRINT_SPEED = 15.0
 const SLIDE_SPEED = 20.0
@@ -37,9 +37,10 @@ const FOV_KICK = 12.0
 const FOV_RATE = 40.0
 const sens = 0.003
 
+# hey atleast they're nnot constants oka
 var controlled = true
 var player_name = "PLAYER"
-var look_mode = Input.MOUSE_MODE_CAPTURED
+var look_mode = Input.MOUSE_MODE_VISIBLE
 var inputs = {}
 var inputs_prev = {}
 var mods = {"speed": 1.0, "jump": 1.0, "grav": 1.0, "turn": 1.0, "curve": 1.0, "slick": 1.0, "fov": 0.0}
@@ -101,6 +102,7 @@ func _ready():
 		make_body()
 
 func _physics_process(delta: float) -> void:
+	# holy guacacmole making everything under one function was SO. FREAKING. UNREADABLE so yeah thankj you reddit for this idea
 	update_effects(delta)
 	immune = maxf(0.0, immune - delta)
 	zone_lock = maxf(0.0, zone_lock - delta)
@@ -123,6 +125,8 @@ func _physics_process(delta: float) -> void:
 	update_camera(delta)
 	move_and_slide()
 	inputs_prev = inputs.duplicate()
+
+# all function names are basically what they do bro (translation: i'm too lazy to comment)
 
 func held(a: String) -> bool:
 	if controlled:
