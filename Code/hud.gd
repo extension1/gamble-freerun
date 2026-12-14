@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-# i'm not ironman but hey a HUD always kool
+# not ironman buty hey HUD cool
+
 
 var info: Label
 var shout: Label
@@ -12,6 +13,7 @@ func _ready():
 	info = make_label(22)
 	shout = make_label(44)
 	shout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	shout.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	board = make_label(18)
 	dot = ColorRect.new()
 	dot.size = Vector2(4, 4)
@@ -35,7 +37,7 @@ func _process(delta: float) -> void:
 	shout.position = Vector2(0, 90)
 	board.position = Vector2(16, vp.y - board.size.y - 12)
 	dot.position = vp * 0.5 - dot.size * 0.5
-	shout_left -= delta
+	shout_left = maxf(0.0, shout_left - delta)
 	shout.visible = shout_left > 0.0
 
 func set_info(t: String) -> void:
@@ -43,6 +45,7 @@ func set_info(t: String) -> void:
 
 func set_board(t: String) -> void:
 	board.text = t
+	board.reset_size()
 
 func banner(t: String, time: float = 3.0) -> void:
 	shout.text = t

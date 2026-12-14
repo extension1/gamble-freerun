@@ -1,6 +1,7 @@
 extends Node
 
-# thank you reddit for this too
+
+# thank you reddit yall the goats even yhough ur accs are deleted
 const Fx = preload("res://Code/fx.gd")
 const Pillar = preload("res://Code/biglongmassive.gd")
 const Hud = preload("res://Code/hud.gd")
@@ -88,11 +89,16 @@ func start() -> void:
 		b.player_name = "BOT " + str(i + 1)
 		b.add_child(Bot.new())
 		get_parent().add_child(b)
-		var ang = TAU * i / maxf(bots, 1.0) + randf()
-		var flat = origin + Vector3(cos(ang), 0.0, sin(ang)) * SPREAD
-		var spot = ground(flat, origin.y)
+		var spot = Vector3.INF
+		for k in 8:
+			var ang = TAU * i / maxf(bots, 1.0) + randf() * 0.8 + k * 0.7
+			var rad = SPREAD * (1.0 if k < 4 else 0.5)
+			var flat = origin + Vector3(cos(ang), 0.0, sin(ang)) * rad
+			spot = ground(flat, origin.y)
+			if spot.is_finite():
+				break
 		if not spot.is_finite():
-			spot = flat
+			spot = origin
 		b.global_position = spot + Vector3.UP * 1.1
 		players.append(b)
 	for p in players:
@@ -100,6 +106,8 @@ func start() -> void:
 	new_round()
 
 func new_round() -> void:
+	if players.is_empty():
+		return
 	over = false
 	round_left = ROUND_TIME
 	tagger_wins = 0
@@ -118,6 +126,8 @@ func new_round() -> void:
 	banner(first.player_name + " IS IT", 4.0)
 
 func finish() -> void:
+	if players.is_empty():
+		return
 	over = true
 	over_left = RESTART_AFTER
 	var best = players[0]
@@ -142,13 +152,14 @@ func check_tags() -> void:
 			retag(t, p)
 			return
 
-func retag(old, fresh) -> void:
+func retag(old, fresh, quiet: bool = false) -> void:
 	old.set_tagger(false)
 	old.immune = TAG_IMMUNITY
 	fresh.set_tagger(true)
 	fresh.immune = 0.0
 	tagger_wins = 0
-	banner(fresh.player_name + " IS IT")
+	if not quiet:
+		banner(fresh.player_name + " IS IT")
 
 func update_pillars(delta: float) -> void:
 	pillars = pillars.filter(func(p): return is_instance_valid(p))
@@ -158,7 +169,7 @@ func update_pillars(delta: float) -> void:
 		if pillar_timer <= 0.0:
 			spawn_pillar()
 
-func spawn_pillar() -> void:
+func spawn_pillar(quiet: bool = false) -> void:
 	var pl = Pillar.new()
 	pl.captured.connect(on_captured.bind(pl))
 	pl.expired.connect(on_expired)
@@ -166,7 +177,8 @@ func spawn_pillar() -> void:
 	pl.start(pick_spot())
 	pillars.append(pl)
 	pillar_timer = PILLAR_GAP
-	banner("PILLAR INCOMING")
+	if not quiet:
+		banner("PILLAR INCOMING")
 
 func on_expired() -> void:
 	pillar_timer = PILLAR_GAP
@@ -204,26 +216,34 @@ func update_twists(delta: float) -> void:
 
 func apply_twist(id: String) -> void:
 	var t = Fx.TWISTS[id]
-	banner(t.text, 3.5)
 	if t.has("instant"):
 		match t.instant:
 			"sneeze":
+				banner(t.text, 3.5)
 				for p in players:
 					p.launch(Vector3.ZERO, 22.0)
 			"swap":
-				swap_tagger()
+				var fresh = swap_tagger()
+				if fresh:
+					banner(t.text + " - " + fresh.player_name + " IS IT", 3.5)
+				else:
+					banner(t.text, 3.5)
 			"rain":
-				spawn_pillar()
+				banner(t.text, 3.5)
+				spawn_pillar(true)
 	else:
+		banner(t.text, 3.5)
 		for p in players:
 			p.add_effect(id, t.text, t.time, t.mods)
 
-# tag math!
-func swap_tagger() -> void:
+func swap_tagger():
 	var t = tagger()
 	var others = players.filter(func(p): return p != t)
 	if t and others.size() > 0:
-		retag(t, others.pick_random())
+		var pick = others.pick_random()
+		retag(t, pick, true)
+		return pick
+	return null
 
 func pick_spot() -> Vector3:
 	var marks = get_tree().get_nodes_in_group("pillar_spots")
@@ -274,11 +294,21 @@ func local():
 			return p
 	return null
 
-func live_pillar():
+func live_pillar(near = null):
+	var best = null
+	var best_d = 1000000000.0
 	for pl in pillars:
-		if is_instance_valid(pl) and not pl.done:
+		if not is_instance_valid(pl) or pl.done:
+			continue
+		if near == null:
 			return pl
-	return null
+		if pl.active and pl.inside(near):
+			return pl
+		var d = pl.global_position.distance_to(near.global_position)
+		if d < best_d:
+			best_d = d
+			best = pl
+	return best
 
 func active_pillar():
 	for pl in pillars:
@@ -305,7 +335,7 @@ func update_hud() -> void:
 		lines.append("ZONE LOCKED %d" % ceili(me.zone_lock))
 	for e in me.effects:
 		lines.append("%s  %d" % [e.text, ceili(e.time)])
-	var pl = live_pillar()
+	var pl = live_pillar(me)
 	if pl:
 		lines.append(pillar_line(pl, me))
 	hud.set_info("\n".join(lines))

@@ -25,6 +25,7 @@ var progress = {}
 var zone_mat: StandardMaterial3D
 
 func _ready():
+	sync_to_physics = false
 	var c = CollisionShape3D.new()
 	var s = CylinderShape3D.new()
 	s.radius = BODY_R
@@ -110,6 +111,9 @@ func shove() -> void:
 	for p in get_tree().get_nodes_in_group("players"):
 		var d = p.global_position - global_position
 		var flat = Vector3(d.x, 0.0, d.z)
-		if flat.length() < BODY_R + 1.3 and d.y < HEIGHT:
+		if flat.length() < BODY_R + 1.3 and d.y > -2.0 and d.y < HEIGHT:
 			var away = flat.normalized() if flat.length() > 0.01 else Vector3.RIGHT
+			if flat.length() < BODY_R + 0.8:
+				p.global_position.x = global_position.x + away.x * (BODY_R + 0.8)
+				p.global_position.z = global_position.z + away.z * (BODY_R + 0.8)
 			p.launch(away * SHOVE, 8.0)

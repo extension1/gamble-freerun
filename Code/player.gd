@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
-# why do i need so many constants godfreakindamnit
+
+# CONSTANTSSSSSSSsSSS
 const SPEED = 7.0
 const SPRINT_SPEED = 15.0
 const SLIDE_SPEED = 20.0
@@ -15,6 +16,7 @@ const BUFFER = 0.12
 const WALL_TIME = 4.5
 const WALL_GRAVITY = 0.1
 const WALL_STICK = 2.0
+const WALL_CD = 0.2
 const HEAD_ON = -0.85
 const HOP_PUSH = 10.0
 const HOP_UP = 7.0
@@ -37,10 +39,11 @@ const FOV_KICK = 12.0
 const FOV_RATE = 40.0
 const sens = 0.003
 
-# hey atleast they're nnot constants oka
+
+# hey not constants
 var controlled = true
 var player_name = "PLAYER"
-var look_mode = Input.MOUSE_MODE_VISIBLE
+var look_mode = Input.MOUSE_MODE_CAPTURED
 var inputs = {}
 var inputs_prev = {}
 var mods = {"speed": 1.0, "jump": 1.0, "grav": 1.0, "turn": 1.0, "curve": 1.0, "slick": 1.0, "fov": 0.0}
@@ -69,6 +72,7 @@ var vault_to = Vector3.ZERO
 var wallrun = false
 var can_wallrun = true
 var wall_time = 0.0
+var wall_cd = 0.0
 var coyote = 0.0
 var buffer = 0.0
 var shape: CapsuleShape3D
@@ -102,15 +106,14 @@ func _ready():
 		make_body()
 
 func _physics_process(delta: float) -> void:
-	# holy guacacmole making everything under one function was SO. FREAKING. UNREADABLE so yeah thankj you reddit for this idea
 	update_effects(delta)
 	immune = maxf(0.0, immune - delta)
 	zone_lock = maxf(0.0, zone_lock - delta)
-	update_roll(delta)
 	if not vaulting:
+		update_roll(delta)
 		try_vault()
 	if vaulting:
-		buffer = BUFFER if tapped("jump") else buffer - delta
+		buffer = BUFFER if tapped("jump") else maxf(0.0, buffer - delta)
 		update_vault(delta)
 		update_height(delta)
 		update_camera(delta)
@@ -126,8 +129,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	inputs_prev = inputs.duplicate()
 
-# all function names are basically what they do bro (translation: i'm too lazy to comment)
-
 func held(a: String) -> bool:
 	if controlled:
 		return Input.is_action_pressed(a)
@@ -142,7 +143,8 @@ func forward() -> Vector3:
 	return -global_transform.basis.z
 
 func turn(d: float) -> float:
-	return sign(d) * pow(abs(d), mods["curve"]) * sens * mods["turn"]
+	var c = minf(mods["curve"], 2.2)
+	return clampf(sign(d) * pow(abs(d), c) * sens * mods["turn"], -0.5, 0.5)
 
 func target_speed() -> float:
 	var base = SPEED
@@ -191,6 +193,7 @@ func update_roll(delta: float) -> void:
 			start_roll()
 		elif fall_speed > HARD_LAND and not rolling:
 			speed *= STUMBLE
+		fall_speed = 0.0
 	was_air = not grounded
 	if rolling:
 		roll_left -= delta
@@ -235,6 +238,9 @@ func try_vault() -> void:
 	vault_len = 0.18 + rise * 0.12
 	vault_from = global_position
 	vault_to = to
+	fall_speed = 0.0
+	air_time = 0.0
+	was_air = false
 
 func update_vault(delta: float) -> void:
 	vault_t += delta / vault_len
@@ -258,13 +264,14 @@ func update_speed(delta: float) -> void:
 		speed = move_toward(speed, target_speed(), AXLR * delta)
 
 func update_wallrun(delta: float) -> void:
+	wall_cd = maxf(0.0, wall_cd - delta)
 	if is_on_floor():
 		can_wallrun = true
 	if wallrun:
 		wall_time -= delta
 		if wall_time <= 0.0 or is_on_floor() or not is_on_wall() or not held("movement"):
 			wallrun = false
-	elif can_wallrun and not low and is_on_wall_only() and held("sprint") and held("movement"):
+	elif wall_cd <= 0.0 and can_wallrun and not low and is_on_wall_only() and held("sprint") and held("movement"):
 		if forward().dot(get_wall_normal()) > HEAD_ON:
 			wallrun = true
 			can_wallrun = false
@@ -273,8 +280,8 @@ func update_wallrun(delta: float) -> void:
 			push = Vector3.ZERO
 
 func update_jump(delta: float) -> void:
-	coyote = COYOTE if is_on_floor() else coyote - delta
-	buffer = BUFFER if tapped("jump") else buffer - delta
+	coyote = COYOTE if is_on_floor() else maxf(0.0, coyote - delta)
+	buffer = BUFFER if tapped("jump") else maxf(0.0, buffer - delta)
 	if buffer <= 0.0:
 		return
 	if wallrun:
@@ -283,6 +290,7 @@ func update_jump(delta: float) -> void:
 		velocity.y = HOP_UP * mods["jump"]
 		wallrun = false
 		can_wallrun = true
+		wall_cd = WALL_CD
 		buffer = 0.0
 	elif coyote > 0.0:
 		velocity.y = JUMP_VELOCITY * mods["jump"]
@@ -338,7 +346,8 @@ func update_camera(delta: float) -> void:
 	pivot.rotation.z = move_toward(pivot.rotation.z, tilt, TILT_RATE * delta)
 	var flat = Vector2(velocity.x, velocity.z).length()
 	var kick = clamp((flat - SPEED) / (SLIDE_SPEED - SPEED), 0.0, 1.0)
-	cam.fov = move_toward(cam.fov, base_fov + FOV_KICK * kick + mods["fov"], FOV_RATE * delta)
+	var want_fov = clampf(base_fov + FOV_KICK * kick + mods["fov"], 30.0, 150.0)
+	cam.fov = move_toward(cam.fov, want_fov, FOV_RATE * delta)
 
 func set_tagger(on: bool) -> void:
 	is_tagger = on
@@ -360,21 +369,41 @@ func teleport(pos: Vector3) -> void:
 	fall_speed = 0.0
 	air_time = 0.0
 	was_air = false
+	sliding = false
+	rolling = false
 	vaulting = false
+	wallrun = false
+	cam.rotation.x = 0.0
+	pivot.rotation.z = 0.0
 
 func reset_state() -> void:
 	effects.clear()
+	mods = {"speed": 1.0, "jump": 1.0, "grav": 1.0, "turn": 1.0, "curve": 1.0, "slick": 1.0, "fov": 0.0}
+	inputs.clear()
+	inputs_prev.clear()
 	speed = SPEED
 	push = Vector3.ZERO
 	velocity = Vector3.ZERO
 	sliding = false
 	rolling = false
+	roll_left = 0.0
+	roll_arm = 0.0
+	land_time = 9.0
+	air_time = 0.0
+	last_air = 0.0
+	fall_speed = 0.0
+	was_air = false
 	vaulting = false
 	wallrun = false
 	can_wallrun = true
+	wall_cd = 0.0
+	coyote = 0.0
+	buffer = 0.0
 	immune = 0.0
 	zone_lock = 0.0
 	cam.rotation.x = 0.0
+	pivot.rotation.z = 0.0
+	cam.fov = base_fov
 	if low:
 		set_low(false)
 	pivot.position.y = cam_stand
